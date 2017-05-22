@@ -47,14 +47,42 @@
 
 ## 二、ajax几个经典案例
 
-### 1、无刷新验证用户名
+### 1、无刷新验证用户名（get）
+
 - 在用户注册时：
 
 （1）传统的方法是把用户填写的所有信息都提交到服务器，如果用户名重复，就会出现异常。 
 
 （2）如果使用ajax我们可以只提交用户名，确认用户名是否存在，再让用户点击注册。
 
-（3）参考ajax原理图来做。
+（3）参考ajax原理图来做。（4条线）
 
+- 使用get方式发出请求，如果提交的用户名不变化，浏览器将不会真的发请求，而是从缓存取数据，用户名没变化，就认为url没变化。
+  - 解决方法：
+  - 1、url后带一个总是变化的参数，比如当前时间。
 
+  ` var url = "/ajax-study/registerProcess.php?mytime="+new Date()+"&username="+$("username").value;`
 
+  - 2、在服务器回送结果的时候，禁用缓存。
+
+ `// 这里两句话很重要，第一句话告诉浏览器返回的数据是xml格式
+    header("Content-Type: text/xml;charset=utf-8");
+    // 告诉浏览器不要缓存数据
+    header("Cache-Control: no-cache");`
+
+### 2、ajax的post方式请求
+- 在前面代码修改一下
+- url上不用再带数据，可以重新定义如：var data
+- send（data）
+- 还有一句话，这句话必须要：myXmlHttpRequest.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+- 实际开发用post比较好。1、可以发送的数据比较大。 2、各种浏览器的乱码都被处理了。
+- registerProcess.php关键代码：$username=$_POST['username'];
+
+### 3、返回数据格式
+- （1）从服务器端接收数据的时候，那些数据必须以浏览器能够理解的格式来发送，服务器端的编程语言一般如一下3种格式返回数据：
+  - Text(又称html格式)
+  - XML
+  - JSON
+- （2）返回XML数据
+  - 前面的案例是返回Text数据
+  - 
