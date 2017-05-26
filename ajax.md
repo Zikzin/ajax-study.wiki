@@ -86,3 +86,8 @@
 - （2）返回XML数据
   - 前面的案例是返回Text数据
   - 
+- （3）javascript的dom编程
+  - xml dom
+  - html dom
+  - 浏览器：处理（）{ 对返回的xml数据处理[xml dom]，对html元素编程[html dom]。}
+
