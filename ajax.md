@@ -79,15 +79,34 @@
 - registerProcess.php关键代码：$username=$_POST['username'];
 
 ### 3、返回数据格式
-- （1）从服务器端接收数据的时候，那些数据必须以浏览器能够理解的格式来发送，服务器端的编程语言一般如一下3种格式返回数据：
+- （1）ajax可以在php项目，java ee项目，.net项目使用，在服务器端的业务逻辑层使用何种服务器端语言都可以。
+- （2）从服务器端接收数据的时候，那些数据必须以浏览器能够理解的格式来发送，服务器端的编程语言一般如一下3种格式返回数据：
   - Text(又称html格式)
   - XML
   - JSON
-- （2）返回XML数据
+
+- （3）返回HTML格式
+   - HTML由一些普通文本组成，如果服务器通过XMLHttpRequest发送HTML，文本将存储在responseText属性中。
+   - 不必从responseText属性中读取数据，它已经是希望的格式，可以直接将它插入到页面中。
+   - 插入HTML代码最简单的方法是更新这个元素的innierHTML属性。
+   - 优点：（a）从服务器端发送的HTML代码在浏览器端不需要用javascript进行解析。 （b）html的可读性好。 （c）html代码块与innerHTML属性搭配，效率高。
+   - 缺点：（a）若需要通过ajax更新一篇文档的多个部分，HTML不合适。 （b）innerHtml并非dom标准。
+
+- （4）返回XML数据
   - 前面的案例是返回Text数据
-  - 
-- （3）javascript的dom编程
+  - `// 这里两句话很重要，第一句话告诉浏览器返回的数据是xml格式`
+    `// header("Content-Type: text/xml;charset=utf-8");`
+    `// // // 告诉浏览器不要缓存数据`
+    `// header("Cache-Control: no-cache");`
+  - 优点：（a）XML是一种通用的数据格式。 （b）不必把数据强加到已定义好的格式中，而是要为数据自定义合适的标记。 （c）利用DOM可以完全掌握文档。
+  - 缺点：（a）如果文档来自于服务器，就必须得保证文档含有正确的首部信息，若文档类型不正确，那么responseXML的值将是空的。 （b）当浏览器接收到长的XML文件后，DOM解析可能会很复杂。
+
+- （5）javascript的dom编程
   - xml dom
   - html dom
   - 浏览器：处理（）{ 对返回的xml数据处理[xml dom]，对html元素编程[html dom]。}
 
+- （6）Json格式快速入门案例
+   - json只是一种文本字符串。他被存储在responseText属性中。
+   - 为了读取存储在responseText属性中的json数据，需要根据JavaScript的eval语句。函数eval会把一个字符串当做他的参数，然后这个字符串会被当作JavaScript代码来执行，因为json的字符串就是由JavaScript代码构成的，所以它本身是可执行的。
+   - 
