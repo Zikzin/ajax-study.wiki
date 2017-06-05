@@ -127,15 +127,17 @@
 
 ### 5、案例：黄金价格实时图
 
-## 3、使用ajax与服务器通信的步骤
+### 6、案例：聊天室（多人聊天，带离线留言功能）
+
+
+
+
+
+
+## 三、使用ajax与服务器通信的步骤
 -（1）创建一个XMLHttpRequest对象
 -（2）创建url,data,通过xmlHttpRequest.send()
 -（3）服务器端接受ajax的请求，作相应处理（操作数据库），然后返回结果（php：echo语句）
 -（4）客户端通过xmlHttpRequest的属性responseText，responseXML取得数据，然后就完成局部刷新当前页面任务。
-
-
-
-
-
 
 
