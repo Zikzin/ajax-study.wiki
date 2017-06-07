@@ -141,4 +141,10 @@
 -（3）服务器端接受ajax的请求，作相应处理（操作数据库），然后返回结果（php：echo语句）
 -（4）客户端通过xmlHttpRequest的属性responseText，responseXML取得数据，然后就完成局部刷新当前页面任务。
 
-
+## 四、get请求与post请求的差异
+- 1、get请求方式没有请求头，post方式必须有。
+  - 请求头：`xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded');`
+- 2、如何实现同步与异步：请求行里，true:表示异步，也可以省略不写；false:表示同步。
+  - 如：`xhr.open('get','a.php',true);`
+- 3、get方式，请求主体只能为空，那么如何传递数据?  请求参数写在请求地址后，并且用问号来分隔。参数使用键值对的方式。
+  - 如：`xhr.open('get','a.php?name=ivy&age=10&sex=男',true);  xhr.send(null);`
