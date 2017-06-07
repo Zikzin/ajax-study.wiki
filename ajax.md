@@ -146,5 +146,10 @@
   - 请求头：`xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded');`
 - 2、如何实现同步与异步：请求行里，true:表示异步，也可以省略不写；false:表示同步。
   - 如：`xhr.open('get','a.php',true);`
-- 3、get方式，请求主体只能为空，那么如何传递数据?  请求参数写在请求地址后，并且用问号来分隔。参数使用键值对的方式。
+- 3、get方式，没有请求主体，使用xhr.send(null)，那么如何传递数据?  请求参数写在请求地址后，并且用问号来分隔。参数使用键值对的方式。
   - 如：`xhr.open('get','a.php?name=ivy&age=10&sex=男',true);  xhr.send(null);`
+- 4、get方式可以通过在请求URL上添加请求参数。
+  - 如：`xhr.open('get','a.php?name=ivy&age=10&sex=男',true);  xhr.send(null);`
+- 5、get效率更好（应用多）。
+- 6、get大小限制约4k，post没有限制。
+- 问题：如何获取复杂数据？
